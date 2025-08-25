@@ -25,7 +25,6 @@ const Profile = () => {
       [name]: value
     }));
     
-    // Clear errors
     if (errors[name]) {
       setErrors(prev => ({
         ...prev,
@@ -38,7 +37,6 @@ const Profile = () => {
   const handlePasswordSubmit = async (e) => {
     e.preventDefault();
     
-    // Validation
     const validationErrors = {};
     
     if (!passwordData.currentPassword) {
@@ -49,7 +47,7 @@ const Profile = () => {
       validationErrors.newPassword = 'New password is required';
     } else {
       const passwordValidation = validateUser({ 
-        name: 'dummy name that meets length requirement', 
+        name: 'dummy name', 
         email: 'dummy@email.com', 
         password: passwordData.newPassword 
       });

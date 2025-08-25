@@ -22,7 +22,6 @@ const UserForm = ({ onSubmit, onCancel, initialData = {} }) => {
       [name]: value
     }));
     
-    // Clear field error when user starts typing
     if (errors[name]) {
       setErrors(prev => ({
         ...prev,
@@ -34,7 +33,6 @@ const UserForm = ({ onSubmit, onCancel, initialData = {} }) => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     
-    // Client-side validation
     const validationErrors = validateUser(formData);
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
@@ -65,7 +63,7 @@ const UserForm = ({ onSubmit, onCancel, initialData = {} }) => {
         name="name"
         value={formData.name}
         onChange={handleChange}
-        placeholder="Enter full name (20-60 characters)"
+        placeholder="Enter full name"
         error={errors.name}
         required
       />
@@ -122,10 +120,7 @@ const UserForm = ({ onSubmit, onCancel, initialData = {} }) => {
       />
 
       <div className="mb-4">
-        <label 
-          htmlFor="role" 
-          className="block text-sm font-medium text-gray-700 mb-1"
-        >
+        <label htmlFor="role" className="block text-sm font-medium text-gray-700 mb-1">
           Role <span className="text-red-500">*</span>
         </label>
         <select
@@ -143,18 +138,10 @@ const UserForm = ({ onSubmit, onCancel, initialData = {} }) => {
       </div>
 
       <div className="flex justify-end space-x-3 pt-4">
-        <Button
-          type="button"
-          variant="secondary"
-          onClick={onCancel}
-        >
+        <Button type="button" variant="secondary" onClick={onCancel}>
           Cancel
         </Button>
-        <Button
-          type="submit"
-          variant="primary"
-          disabled={loading}
-        >
+        <Button type="submit" variant="primary" disabled={loading}>
           {loading ? 'Creating...' : 'Create User'}
         </Button>
       </div>

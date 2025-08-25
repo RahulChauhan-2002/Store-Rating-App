@@ -1,11 +1,9 @@
 export const validateUser = (userData) => {
   const errors = {};
 
-  // Name validation (20-60 characters)
-  if (!userData.name) {
+  // Name validation - REMOVED length restrictions, only check if not empty
+  if (!userData.name || userData.name.trim().length === 0) {
     errors.name = 'Name is required';
-  } else if (userData.name.length < 20 || userData.name.length > 60) {
-    errors.name = 'Name must be between 20 and 60 characters';
   }
 
   // Email validation
@@ -16,7 +14,7 @@ export const validateUser = (userData) => {
     errors.email = 'Please provide a valid email address';
   }
 
-  // Password validation (8-16 chars, 1 uppercase, 1 special char)
+  // Password validation (keeping the same password requirements)
   const passwordRegex = /^(?=.*[A-Z])(?=.*[!@#$%^&*])[A-Za-z\d!@#$%^&*]{8,16}$/;
   if (!userData.password) {
     errors.password = 'Password is required';
@@ -24,7 +22,7 @@ export const validateUser = (userData) => {
     errors.password = 'Password must be 8-16 characters with at least one uppercase letter and one special character';
   }
 
-  // Address validation (max 400 chars)
+  // Address validation - KEEPING this (max 400 characters)
   if (userData.address && userData.address.length > 400) {
     errors.address = 'Address must not exceed 400 characters';
   }

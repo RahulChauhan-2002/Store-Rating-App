@@ -1,10 +1,10 @@
 const validateUser = (userData) => {
   const errors = [];
   
-  // Name validation (20-60 characters)
-  if (!userData.name || userData.name.length < 20 || userData.name.length > 60) {
-    errors.push('Name must be between 20 and 60 characters');
-  }
+  // Name validation 
+  if (!userData.name || userData.name.trim().length === 0) {
+  errors.push('Name is required');
+}
   
   // Email validation - FIXED REGEX
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;

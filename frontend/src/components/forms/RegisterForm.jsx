@@ -69,7 +69,7 @@ const RegisterForm = () => {
         name="name"
         value={formData.name}
         onChange={handleChange}
-        placeholder="Enter your full name (20-60 characters)"
+        placeholder="Enter your full name"
         error={validationErrors.name}
         required
       />
